@@ -1,8 +1,8 @@
-%global         package_version 0.9.6-0
+%global         package_version 0.9.7-0
 %global         package_name redhat-support-lib-python
 
 Name:           %{package_name}
-Version:        0.9.6
+Version:        0.9.7
 Release:        0%{?release_suffix}%{?dist}
 Summary:        Red Hat Support Software Development Library
 Vendor:         Red Hat, Inc.
@@ -64,6 +64,9 @@ make %{?_smp_mflags} install DESTDIR="%{buildroot}"
 %{python_sitelib}/redhat_support_lib/
 
 %changelog
+* Mon Oct 20 2014 Keith Robertson <kroberts@redhat.com> - 0.9.7-0
+- Resolves: bz1054662
+
 * Wed Feb 26 2014 Keith Robertson <kroberts@redhat.com> - 0.9.6-0
 - Resolves: bz1036697
 
