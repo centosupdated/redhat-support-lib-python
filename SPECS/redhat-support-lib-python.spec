@@ -1,9 +1,9 @@
-%global         package_version 0.9.7-0
+%global         package_version 0.9.7-3
 %global         package_name redhat-support-lib-python
 
 Name:           %{package_name}
 Version:        0.9.7
-Release:        0%{?release_suffix}%{?dist}
+Release:        3%{?release_suffix}%{?dist}
 Summary:        Red Hat Support Software Development Library
 Vendor:         Red Hat, Inc.
 Group:          Development/Libraries
@@ -64,6 +64,10 @@ make %{?_smp_mflags} install DESTDIR="%{buildroot}"
 %{python_sitelib}/redhat_support_lib/
 
 %changelog
+* Wed Jan 7 2015 Mark Huth <mhuth@redhat.com> - 0.9.7-3
+- Resolves: rhbz#1176473 - FTP upload via proxy
+- Small changes to download progress
+
 * Mon Oct 20 2014 Keith Robertson <kroberts@redhat.com> - 0.9.7-0
 - Resolves: bz1054662
 
