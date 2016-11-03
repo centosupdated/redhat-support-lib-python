@@ -1,9 +1,9 @@
-%global         package_version 0.9.7-3
+%global         package_version 0.9.7-6
 %global         package_name redhat-support-lib-python
 
 Name:           %{package_name}
 Version:        0.9.7
-Release:        3%{?release_suffix}%{?dist}
+Release:        6%{?release_suffix}%{?dist}
 Summary:        Red Hat Support Software Development Library
 Vendor:         Red Hat, Inc.
 Group:          Development/Libraries
@@ -64,21 +64,35 @@ make %{?_smp_mflags} install DESTDIR="%{buildroot}"
 %{python_sitelib}/redhat_support_lib/
 
 %changelog
+* Tue Jul 5 2016 Mark Huth <mhuth@redhat.com> - 0.9.7-6
+- Resolves: rhbz#1314606 - show progress with addattachment
+- Resolves: rhbz#1314607 - problem with addattachment -s switch
+
 * Wed Jan 7 2015 Mark Huth <mhuth@redhat.com> - 0.9.7-3
 - Resolves: rhbz#1176473 - FTP upload via proxy
 - Small changes to download progress
 
 * Mon Oct 20 2014 Keith Robertson <kroberts@redhat.com> - 0.9.7-0
-- Resolves: bz1054662
+- Proxy fix for file uploads
+- Get a specific case group
+
+* Fri Sep 5 2014 Keith Robertson <kroberts@redhat.com> - 0.9.6-3
+- Fix proxy upload attachment
+
+* Thu Jun 19 2014 Keith Robertson <kroberts@redhat.com> - 0.9.6-1
+- Display download progess for attachments
 
 * Wed Feb 26 2014 Keith Robertson <kroberts@redhat.com> - 0.9.6-0
-- Resolves: bz1036697
+- Various fixes
 
-* Sun Aug 11 2013 Keith Robertson <kroberts@redhat.com> - 0.9.5-9
-- Resolves: bz967498
+* Sun Aug 11 2013 Keith Robertson <kroberts@redhat.com> - 0.9.5-8
+- Resolves: rhbz#987168
+
+* Tue Jul 23 2013 Keith Robertson <kroberts@redhat.com> - 0.9.5-6
+- various security fixes
 
 * Mon Jul 22 2013 Keith Robertson <kroberts@redhat.com> - 0.9.5-4
-- Resolves: bz880750
+- Resolves: rhbz#967498
 
 * Tue Jun 11 2013 Keith Robertson <kroberts@redhat.com> - 0.9.5-3
 - Resolves: bz869406
