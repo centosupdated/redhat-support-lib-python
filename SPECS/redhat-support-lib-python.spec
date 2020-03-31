@@ -1,9 +1,9 @@
-%global         package_version 0.9.7-6
+%global         package_version 0.12.1-1
 %global         package_name redhat-support-lib-python
 
 Name:           %{package_name}
-Version:        0.9.7
-Release:        6%{?release_suffix}%{?dist}
+Version:        0.12.1
+Release:        1%{?release_suffix}%{?dist}
 Summary:        Red Hat Support Software Development Library
 Vendor:         Red Hat, Inc.
 Group:          Development/Libraries
@@ -64,6 +64,12 @@ make %{?_smp_mflags} install DESTDIR="%{buildroot}"
 %{python_sitelib}/redhat_support_lib/
 
 %changelog
+* Mon Aug 26 2019 Pranita Ghole <pghole@redhat.com> - 0.12.1-1
+- Resolves: rhbz#1669454 - connection.py uses incorrect base64 encoding method
+
+* Thu May 25 2017 Vikas Rathee <vrathee@redhat.com> - 0.9.8-1
+- Correcting changelog
+
 * Tue Jul 5 2016 Mark Huth <mhuth@redhat.com> - 0.9.7-6
 - Resolves: rhbz#1314606 - show progress with addattachment
 - Resolves: rhbz#1314607 - problem with addattachment -s switch
