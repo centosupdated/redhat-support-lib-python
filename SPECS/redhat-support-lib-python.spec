@@ -1,9 +1,9 @@
-%global         package_version 0.10.1-1
+%global         package_version 0.11.2-1
 %global         package_name redhat-support-lib-python
 %global         python_sitelib /usr/lib/python3.6/site-packages
 
 Name:           %{package_name}
-Version:        0.10.1
+Version:        0.11.2
 Release:        1%{?release_suffix}%{?dist}
 Summary:        Red Hat Support Software Development Library
 Vendor:         Red Hat, Inc.
@@ -58,6 +58,9 @@ make %{?_smp_mflags} install DESTDIR="%{buildroot}"
 %{python_sitelib}/redhat_support_lib/
 
 %changelog
+* Tue Feb 18 2020 Pranita Ghole<pghole@redhat.com> - 0.11.2-1
+- Resolves: rhbz#1677257 - redhat-support-lib-python: AttributeError from utils/reporthelper.py no buf
+
 * Fri Feb 08 2019 Pranita Ghole<pghole@redhat.com> - 0.10.1-1
 - Resolves: rhbz#1670001 - redhat-support-tool -o option does not work (soscleaner)
 - Resolves: rhbz#1670369 - redhat-support-lib-python: Traceback on make_report from utils.reporthelper
