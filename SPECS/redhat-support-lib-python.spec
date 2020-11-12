@@ -1,9 +1,9 @@
-%global         package_version 0.11.2-1
+%global         package_version 0.11.3-1
 %global         package_name redhat-support-lib-python
 %global         python_sitelib /usr/lib/python3.6/site-packages
 
 Name:           %{package_name}
-Version:        0.11.2
+Version:        0.11.3
 Release:        1%{?release_suffix}%{?dist}
 Summary:        Red Hat Support Software Development Library
 Vendor:         Red Hat, Inc.
@@ -58,6 +58,9 @@ make %{?_smp_mflags} install DESTDIR="%{buildroot}"
 %{python_sitelib}/redhat_support_lib/
 
 %changelog
+* Tue Nov 10 2020 Pranita Ghole<pghole@redhat.com> - 0.11.3-1
+- Resolves: rhbz#1881343 - sosreports upload using redhat-support-tool fail with strong passwords
+
 * Tue Feb 18 2020 Pranita Ghole<pghole@redhat.com> - 0.11.2-1
 - Resolves: rhbz#1677257 - redhat-support-lib-python: AttributeError from utils/reporthelper.py no buf
 
