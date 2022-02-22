@@ -1,9 +1,9 @@
-%global         package_version 0.12.1-1
+%global         package_version 0.13.0-0
 %global         package_name redhat-support-lib-python
 
 Name:           %{package_name}
-Version:        0.12.1
-Release:        1%{?release_suffix}%{?dist}
+Version:        0.13.0
+Release:        0%{?release_suffix}%{?dist}
 Summary:        Red Hat Support Software Development Library
 Vendor:         Red Hat, Inc.
 Group:          Development/Libraries
@@ -22,7 +22,10 @@ Requires: python-dateutil
 %if %{?rhel:0}%{!?rhel:1} || 0%{?rhel} > 5
 Requires: ca-certificates
 %endif
-Requires: m2crypto
+Requires: pexpect
+Requires: python2-futures
+Requires: python-requests
+Requires: nmap-ncat
 
 %if 0%{?rhel} && 0%{?rhel} <= 5
 %{!?python_sitelib: %global python_sitelib %(%{__python} -c "from distutils.sysconfig import get_python_lib; print(get_python_lib())")}
@@ -64,6 +67,11 @@ make %{?_smp_mflags} install DESTDIR="%{buildroot}"
 %{python_sitelib}/redhat_support_lib/
 
 %changelog
+* Fri Jan 21 2022 Pranita Ghole <pghole@redhat.com> - 0.13.0-0
+- Resolves: rhbz#1653574- Add support for handling JSON response from API's
+- Resolves: rhbz#1765391- Add support to upload to and download from S3
+- Resolves: rhbz#2030066- RHST should use new Red Hat Secure FTP instead of dropbox for attachments
+
 * Mon Aug 26 2019 Pranita Ghole <pghole@redhat.com> - 0.12.1-1
 - Resolves: rhbz#1669454 - connection.py uses incorrect base64 encoding method
 
