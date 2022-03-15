@@ -1,10 +1,10 @@
-%global         package_version 0.11.3-1
+%global         package_version 0.13.0-0
 %global         package_name redhat-support-lib-python
 %global         python_sitelib /usr/lib/python3.6/site-packages
 
 Name:           %{package_name}
-Version:        0.11.3
-Release:        1%{?release_suffix}%{?dist}
+Version:        0.13.0
+Release:        0%{?release_suffix}%{?dist}
 Summary:        Red Hat Support Software Development Library
 Vendor:         Red Hat, Inc.
 Group:          Development/Libraries
@@ -21,6 +21,9 @@ Requires: python3
 Requires: python3-lxml
 Requires: python3-rpm
 Requires: python3-dateutil
+Requires: python3-requests
+Requires: python3-pexpect
+Requires: nmap-ncat
 Requires: ca-certificates
 
 %description
@@ -58,6 +61,11 @@ make %{?_smp_mflags} install DESTDIR="%{buildroot}"
 %{python_sitelib}/redhat_support_lib/
 
 %changelog
+* Mon Dec 06 2021 Pranita Ghole<pghole@redhat.com> - 0.13.0-0
+- Resolves: rhbz#2028550 - RHST should use new Red Hat Secure FTP instead of dropbox for attachments
+- Resolves: rhbz#2028546 - Add support for handling JSON response from API's
+- Resolves: rhbz#2028543 - Add support to upload to and download from S3
+
 * Tue Nov 10 2020 Pranita Ghole<pghole@redhat.com> - 0.11.3-1
 - Resolves: rhbz#1881343 - sosreports upload using redhat-support-tool fail with strong passwords
 
