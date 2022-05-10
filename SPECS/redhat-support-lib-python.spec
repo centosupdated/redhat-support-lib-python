@@ -61,10 +61,10 @@ make %{?_smp_mflags} install DESTDIR="%{buildroot}"
 %{python_sitelib}/redhat_support_lib/
 
 %changelog
-* Mon Dec 06 2021 Pranita Ghole<pghole@redhat.com> - 0.13.0-0
-- Resolves: rhbz#2028550 - RHST should use new Red Hat Secure FTP instead of dropbox for attachments
-- Resolves: rhbz#2028546 - Add support for handling JSON response from API's
-- Resolves: rhbz#2028543 - Add support to upload to and download from S3
+* Tue Nov 02 2021 Pranita Ghole<pghole@redhat.com> - 0.13.0-0
+- Resolves: rhbz#1947346 - RHST should use new Red Hat Secure FTP instead of dropbox for attachments
+- Resolves: rhbz#1947345 - Add support for handling JSON response from API's
+- Resolves: rhbz#1767196 - Add support to upload to and download from S3
 
 * Tue Nov 10 2020 Pranita Ghole<pghole@redhat.com> - 0.11.3-1
 - Resolves: rhbz#1881343 - sosreports upload using redhat-support-tool fail with strong passwords
